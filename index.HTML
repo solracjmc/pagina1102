@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomía de la Cara - Partes del Rostro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #e8f4f8;
+            margin-bottom: 20px;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            100% { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 40px rgba(102,126,234,0.6); }
+        }
+
+        /* Container principal */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px 20px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* Container de la cara */
+        .face-container {
+            position: relative;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Cara principal */
+        .face {
+            width: 280px;
+            height: 350px;
+            position: relative;
+            background: linear-gradient(145deg, #fdbcb4, #f4a09c, #e8a598);
+            border-radius: 140px 140px 120px 120px;
+            border: 3px solid #d4a393;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2),
+                       inset 0 5px 10px rgba(255,255,255,0.2);
+        }
+
+        /* Partes de la cara */
+        .face-part {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .face-part:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+            z-index: 10;
+        }
+
+        /* Frente */
+        .frente {
+            top: -10px;
+            left: 10px;
+            right: 10px;
+            height: 80px;
+            background: linear-gradient(145deg, #fdbcb4, #f4a09c);
+            border-radius: 130px 130px 50px 50px;
+            border: 2px solid rgba(212,163,147,0.5);
+        }
+
+        /* Ojos */
+        .ojo {
+            width: 45px;
+            height: 30px;
+            background: #ffffff;
+            border-radius: 50% 50% 50% 50%;
+            border: 2px solid #8b7355;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .ojo-izquierdo {
+            top: 90px;
+            left: 50px;
+        }
+
+        .ojo-derecho {
+            top: 90px;
+            right: 50px;
+        }
+
+        /* Iris */
+        .iris {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #4a90e2 30%, #2c5282 100%);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Pupila */
+        .pupila {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #000000;
+            border-radius: 50%;
+        }
+
+        /* Cejas */
+        .ceja {
+            height: 8px;
+            background: linear-gradient(90deg, #8b4513, #a0522d, #8b4513);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .ceja-izquierda {
+            top: 70px;
+            left: 45px;
+            width: 50px;
+            transform: rotate(-10deg);
+        }
+
+        .ceja-derecha {
+            top: 70px;
+            right: 45px;
+            width: 50px;
+            transform: rotate(10deg);
+        }
+
+        /* Nariz */
+        .nariz {
+            top: 125px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 45px;
+            background: linear-gradient(145deg, #f4a09c, #e8a598, #d4a393);
+            border-radius: 20px 20px 15px 15px;
+            border: 1px solid rgba(212,163,147,0.7);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2),
+                       inset -2px -2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Fosas nasales */
+        .fosa-nasal {
+            position: absolute;
+            bottom: 8px;
+            width: 6px;
+            height: 8px;
+            background: rgba(139,69,19,0.4);
+            border-radius: 50%;
+        }
+
+        .fosa-izquierda { left: 8px; }
+        .fosa-derecha { right: 8px; }
+
+        /* Boca */
+        .boca {
+            top: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 25px;
+            background: linear-gradient(145deg, #dc143c, #b91c3c);
+            border-radius: 30px 30px 20px 20px;
+            border: 2px solid #a0182d;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3),
+                       inset 0 2px 4px rgba(255,255,255,0.2);
+        }
+
+        /* Dientes */
+        .dientes {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 3px;
+        }
+
+        /* Mentón */
+        .menton {
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(145deg, #fdbcb4, #f4a09c);
+            border-radius: 40px 40px 35px 35px;
+            border: 2px solid rgba(212,163,147,0.5);
+        }
+
+        /* Orejas */
+        .oreja {
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(145deg, #f4a09c, #e8a598);
+            border-radius: 15px 15px 12px 8px;
+            border: 2px solid #d4a393;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .oreja-izquierda {
+            top: 100px;
+            left: -15px;
+        }
+
+        .oreja-derecha {
+            top: 100px;
+            right: -15px;
+        }
+
+        /* Cabello */
+        .cabello {
+            top: -25px;
+            left: -10px;
+            right: -10px;
+            height: 60px;
+            background: linear-gradient(145deg, #8b4513, #a0522d, #654321);
+            border-radius: 150px 150px 100px 100px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        /* Panel de información */
+        .info-panel {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .info-panel h2 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        .parte-info {
+            background: rgba(255,255,255,0.08);
+            border-left: 4px solid #667eea;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .parte-info:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .parte-info h3 {
+            color: #e8f4f8;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .parte-info p {
+            color: #d1e7dd;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Botones de control */
+        .controls {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 0 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(102,126,234,0.4);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 1rem;
+            display: none;
+            z-index: 1000;
+            max-width: 250px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Efectos de resaltado */
+        .highlight {
+            animation: pulse 1.5s infinite;
+            z-index: 15;
+        }
+
+        @keyframes pulse {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(102,126,234,0.7);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 0 15px rgba(102,126,234,0);
+                transform: scale(1.05);
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(102,126,234,0);
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .face {
+                transform: scale(0.9);
+            }
+            
+            .info-panel {
+                max-width: 100%;
+                margin: 20px 10px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ANATOMÍA DE LA CARA</h1>
+        <p>Explora las diferentes partes del rostro humano</p>
+    </div>
+
+    <div class="main-container">
+        <div class="face-container">
+            <div class="face">
+                <!-- Cabello -->
+                <div class="face-part cabello" data-info="cabello"></div>
+                
+                <!-- Frente -->
+                <div class="face-part frente" data-info="frente"></div>
+                
+                <!-- Cejas -->
+                <div class="face-part ceja ceja-izquierda" data-info="cejas"></div>
+                <div class="face-part ceja ceja-derecha" data-info="cejas"></div>
+                
+                <!-- Ojos -->
+                <div class="face-part ojo ojo-izquierdo" data-info="ojos">
+                    <div class="iris">
+                        <div class="pupila"></div>
+                    </div>
+                </div>
+                <div class="face-part ojo ojo-derecho" data-info="ojos">
+                    <div class="iris">
+                        <div class="pupila"></div>
+                    </div>
+                </div>
+                
+                <!-- Nariz -->
+                <div class="face-part nariz" data-info="nariz">
+                    <div class="fosa-nasal fosa-izquierda"></div>
+                    <div class="fosa-nasal fosa-derecha"></div>
+                </div>
+                
+                <!-- Boca -->
+                <div class="face-part boca" data-info="boca">
+                    <div class="dientes"></div>
+                </div>
+                
+                <!-- Mentón -->
+                <div class="face-part menton" data-info="menton"></div>
+                
+                <!-- Orejas -->
+                <div class="face-part oreja oreja-izquierda" data-info="orejas"></div>
+                <div class="face-part oreja oreja-derecha" data-info="orejas"></div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h2>🧠 Partes del Rostro</h2>
+            
+            <div class="parte-info" data-highlight="cabello">
+                <h3>💇‍♀️ Cabello</h3>
+                <p>Filamentos que crecen en el cuero cabelludo. Protege la cabeza del frío y del sol, además de ser importante para la expresión personal.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="frente">
+                <h3>🧠 Frente</h3>
+                <p>Parte superior de la cara que se extiende desde las cejas hasta el cabello. Refleja emociones y expresiones faciales.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="cejas">
+                <h3>🤨 Cejas</h3>
+                <p>Pelos que crecen sobre los ojos. Protegen los ojos del sudor y la lluvia, y son importantes para las expresiones faciales.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="ojos">
+                <h3>👁️ Ojos</h3>
+                <p>Órganos de la vista compuestos por iris, pupila y córnea. Nos permiten percibir la luz, colores y formas del mundo.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="nariz">
+                <h3>👃 Nariz</h3>
+                <p>Órgano del olfato y parte del sistema respiratorio. Filtra, calienta y humedece el aire que respiramos.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="boca">
+                <h3>👄 Boca</h3>
+                <p>Entrada del sistema digestivo. Incluye labios, dientes y lengua. Permite hablar, comer y expresar emociones.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="menton">
+                <h3>🎭 Mentón</h3>
+                <p>Parte inferior de la cara. Forma parte de la mandíbula y contribuye a la forma y expresión del rostro.</p>
+            </div>
+            
+            <div class="parte-info" data-highlight="orejas">
+                <h3>👂 Orejas</h3>
+                <p>Órganos de la audición ubicados a los lados de la cabeza. Captan las ondas sonoras y ayudan con el equilibrio.</p>
+            </div>
+
+            <div class="controls">
+                <button class="btn" onclick="highlightAll()">Resaltar Todo</button>
+                <button class="btn" onclick="animateFace()">Animar</button>
+                <button class="btn" onclick="resetFace()">Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Información detallada de cada parte
+        const parteInfo = {
+            cabello: "El cabello está compuesto de queratina y crece desde los folículos pilosos del cuero cabelludo.",
+            frente: "La frente contiene músculos que nos permiten hacer expresiones como fruncir el ceño o levantar las cejas.",
+            cejas: "Las cejas están compuestas por pelos gruesos que ayudan a expresar emociones y proteger los ojos.",
+            ojos: "Los ojos contienen más de 2 millones de partes funcionales y pueden distinguir 10 millones de colores.",
+            nariz: "La nariz puede detectar más de 1 billón de diferentes olores y filtra aproximadamente 11,000 litros de aire por día.",
+            boca: "La boca contiene músculos muy fuertes y la lengua tiene aproximadamente 10,000 papilas gustativas.",
+            menton: "El mentón es único en los humanos y ayuda a soportar los músculos necesarios para el habla.",
+            orejas: "Las orejas pueden escuchar frecuencias desde 20 Hz hasta 20,000 Hz y nunca dejan de crecer."
+        };
+
+        // Tooltips interactivos
+        document.querySelectorAll('.face-part').forEach(parte => {
+            parte.addEventListener('mouseenter', (e) => {
+                const tooltip = document.getElementById('tooltip');
+                const info = parteInfo[e.target.dataset.info];
+                
+                tooltip.textContent = info;
+                tooltip.style.display = 'block';
+                tooltip.style.left = e.pageX + 15 + 'px';
+                tooltip.style.top = e.pageY - 10 + 'px';
+            });
+            
+            parte.addEventListener('mousemove', (e) => {
+                const tooltip = document.getElementById('tooltip');
+                tooltip.style.left = e.pageX + 15 + 'px';
+                tooltip.style.top = e.pageY - 10 + 'px';
+            });
+            
+            parte.addEventListener('mouseleave', () => {
+                document.getElementById('tooltip').style.display = 'none';
+            });
+        });
+
+        // Resaltar partes al hacer clic en info
+        document.querySelectorAll('.parte-info').forEach(info => {
+            info.addEventListener('click', () => {
+                const highlightClass = info.dataset.highlight;
+                
+                // Remover highlights anteriores
+                document.querySelectorAll('.face-part').forEach(part => {
+                    part.classList.remove('highlight');
+                });
+                
+                // Agregar highlight a las partes correspondientes
+                if (highlightClass === 'cejas') {
+                    document.querySelectorAll('.ceja').forEach(ceja => {
+                        ceja.classList.add('highlight');
+                    });
+                } else if (highlightClass === 'ojos') {
+                    document.querySelectorAll('.ojo').forEach(ojo => {
+                        ojo.classList.add('highlight');
+                    });
+                } else if (highlightClass === 'orejas') {
+                    document.querySelectorAll('.oreja').forEach(oreja => {
+                        oreja.classList.add('highlight');
+                    });
+                } else {
+                    const targetElement = document.querySelector(`.${highlightClass}`);
+                    if (targetElement) {
+                        targetElement.classList.add('highlight');
+                    }
+                }
+                
+                // Remover highlight después de 3 segundos
+                setTimeout(() => {
+                    document.querySelectorAll('.face-part').forEach(part => {
+                        part.classList.remove('highlight');
+                    });
+                }, 3000);
+            });
+        });
+
+        // Resaltar todas las partes
+        function highlightAll() {
+            document.querySelectorAll('.face-part').forEach((parte, index) => {
+                setTimeout(() => {
+                    parte.classList.add('highlight');
+                }, index * 200);
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.face-part').forEach(parte => {
+                    parte.classList.remove('highlight');
+                });
+            }, 4000);
+        }
+
+        // Animar cara
+        function animateFace() {
+            const face = document.querySelector('.face');
+            face.style.animation = 'none';
+            face.offsetHeight; // Trigger reflow
+            face.style.animation = 'pulse 2s ease-in-out 3';
+            
+            // Animar partes individuales
+            document.querySelectorAll('.face-part').forEach((parte, index) => {
+                setTimeout(() => {
+                    parte.style.transform += ' scale(1.1)';
+                    setTimeout(() => {
+                        parte.style.transform = parte.style.transform.replace(' scale(1.1)', '');
+                    }, 300);
+                }, index * 100);
+            });
+        }
+
+        // Reiniciar cara
+        function resetFace() {
+            document.querySelectorAll('.face-part').forEach(parte => {
+                parte.classList.remove('highlight');
+                parte.style.animation = '';
+                parte.style.transform = '';
+            });
+            
+            document.querySelector('.face').style.animation = '';
+        }
+
+        // Parpadeo de ojos automático
+        setInterval(() => {
+            document.querySelectorAll('.ojo').forEach(ojo => {
+                ojo.style.height = '5px';
+                setTimeout(() => {
+                    ojo.style.height = '30px';
+                }, 150);
+            });
+        }, 4000);
+    </script>
+</body>
+</html>
